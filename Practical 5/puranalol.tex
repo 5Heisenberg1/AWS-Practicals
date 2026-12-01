@@ -1,0 +1,72 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{graphicx}
+
+\begin{document}
+
+\title{Basics of Machine Learning}
+
+\author{Shriyans Geed\inst{1}\orcidID{0000-1111-2222-3333} \and
+Aradhya Dandekar\inst{2,3}\orcidID{1111-2222-3333-4444} \and
+Chirag Borkar\inst{3}\orcidID{2222--3333-4444-5555}}
+
+\authorrunning{F. Author et al.}
+
+\institute{Symbiosis International University, Pune, India  \and
+Jawaharlal Nehru University
+\email{lncs@springer.com}\\
+\url{http://www.springer.com/gp/computer-science/lncs} \and
+Banaras Hindu University\\
+\email{\{abc,lncs\}@uni-heidelberg.de}}
+
+\maketitle
+
+\begin{abstract}
+This chapter presents a historical brief of artificial intelligence and machine learning as well as an overview of conceptual basics of how ML works, alongside examples. Different approaches to ML are reviewed and the challenges of applying ML in research are addressed.\cite{ref_article1}
+\keywords{First keyword  \and Second keyword \and Another keyword.}
+\end{abstract}
+
+
+\section*{Introduction}
+
+Today the term ‘artificial intelligence’ is regularly used in public parlance and can be found in standard repositories such as the Oxford dictionary or the DUDEN (in Germany). The terms ‘artificial intelligence’ and ‘machine learning’ were only coined as recently as the fifties and sixties, primarily in the US. In this chapter, we seek to provide background knowledge on where the historical roots of these terms can be found, how machines are enabled to learn, and what pitfalls occur when applying artificial intelligence and machine learning. If you are more interested in applying ML in science education research, you can skip the following chapters to part II of this book.\cite{ref_lncs1}\\
+
+
+\section*{The Inception of Artificial Intelligence and Machine Learning}
+Multi-disciplinary origins of AI and ML\cite{ref_book1}\\
+
+Many disciplines have contributed valuable analytical tools and theoretical arguments that have enabled and justified the study of AI and ML. Early (natural) philosophy engaged with questions about the nature of algorithms and methods used to discover them. Moreover, the limits of computability and rule extraction from data were outlined. Another important contribution from mathematics came from the field of statistics, where quantifying possible outcomes of events and degrees of subjective belief helped address uncertain situations and intractable problems. Cognitive psychology contributed to the understanding of human actions, among others, by stressing the importance of information processing and transformation of internal (mental) representations. Computer engineering enabled the building of digital electronic computers as promising devices to mimic intelligent behaviors and reasoning, and computer engineers developed important hardware and software that enable large-scale implementation of AI.Footnote1 In linguistics, theories that could explain the creative and productive use of language were developed, and, with insights from pragmatics, it became increasingly appreciated that language and meaning are largely ambiguous, context-dependent, and grounded in usage. Above all, language serves as an important medium of knowledge representation and communication, however, much is left unsaid either in spoken and written communication. Systematically processing language, analyzing it, and even generating human-like language became a testbed for both human and computer (artificial) intelligence.\cite{ref_proc1}\\
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{mlp5.png}
+    \caption{This is a machine learning figure}
+    \label{fig:sample_image}
+\end{figure}
+\section*{ML as a Data-driven Discovery Procedure}
+
+When applying ML to a research problem, this is an important assumption to keep in mind. However, while empirical risk in this sense was long associated exclusively with inductive inference, similar concerns were outlined for deductive inference. Researchers noted that deductive inference is associated with risk, because “His argument [Popper’s argument against induction, i.e., that not all cases onto which should be generalized can be known; authors] can also be used to make deduction useless for it, too, is based on an incomplete set of known facts. Even if the identified fact resembles the members of the set, how can we be sure that every possible feature of either the unknown or the members of the set itself has been considered?” (Rothchild, 2006, p. 3). Say, you extracted the features and rules on how to predict exam scores from theory and prior literature, this will not exempt you from the risk of missing important features and misclassifying students that might be particularly consequential in educational (high-stakes) settings. Ideally, both approaches should be utilized, and ML excels in the inductive extraction of patterns from data. As such, it features well to extend the methodological toolkit in any data-intensive scientific research.\cite{ref_url1}
+
+\begin{thebibliography}{8}
+\bibitem{ref_article1}
+Author, F.: Article title. Journal \textbf{2}(5), 99--110 (2016)
+
+\bibitem{ref_lncs1}
+Author, F., Author, S.: Title of a proceedings paper. In: Editor,
+F., Editor, S. (eds.) CONFERENCE 2016, LNCS, vol. 9999, pp. 1--13.
+Springer, Heidelberg (2016). \doi{10.10007/1234567890}
+
+\bibitem{ref_book1}
+Author, F., Author, S., Author, T.: Book title. 2nd edn. Publisher,
+Location (1999)
+
+\bibitem{ref_proc1}
+Author, A.-B.: Contribution title. In: 9th International Proceedings
+on Proceedings, pp. 1--2. Publisher, Location (2010)
+
+\bibitem{ref_url1}
+LNCS Homepage, \url{http://www.springer.com/lncs}, last accessed 2023/10/25
+\end{thebibliography}
+\end{document}

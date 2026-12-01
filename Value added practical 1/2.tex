@@ -1,0 +1,132 @@
+\documentclass[14pt]{extarticle}
+\usepackage[a3paper,margin=1.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.25}
+
+\definecolor{main}{HTML}{25364A}
+\definecolor{accent}{HTML}{B5452C}
+\definecolor{accentdark}{HTML}{9A3A24}
+\definecolor{light}{HTML}{FFFDF8}
+\definecolor{paper}{HTML}{F6EFE2}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=3pt,topsep=0pt,label=\textcolor{accent}{\rule[0.05ex]{0.45em}{0.45em}}}
+
+\newtcolorbox{postbox}[2][]{
+  colback=light, colframe=main, colbacktitle=main, coltitle=paper,
+  fonttitle=\bfseries\large, title={#2}, #1,
+  boxrule=0.8pt, arc=0pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  toptitle=3pt, bottomtitle=3pt,
+  before skip=0pt, after skip=0pt
+}
+
+\tikzset{
+  flowstep/.style={draw=main, fill=white, thick,
+    text width=4.4cm, minimum width=4.6cm, minimum height=1.7cm,
+    align=center, font=\normalsize},
+  arr/.style={-{Stealth[length=3mm]}, thick, main}
+}
+
+\begin{document}
+\pagecolor{paper}
+\sffamily
+
+\begin{tcolorbox}[colback=main, colframe=main, arc=0pt, boxrule=0pt, borderline south={3.5pt}{0pt}{accent},
+  left=16pt, right=16pt, top=16pt, bottom=16pt, before skip=0pt, after skip=0pt]
+\color{paper}
+{\fontsize{40}{44}\selectfont\bfseries BASICS OF MACHINE LEARNING}\\[6pt]
+{\Large\color{paper}How computers learn from examples}
+\end{tcolorbox}
+
+\vspace{16pt}
+
+\begin{postbox}{OVERVIEW}
+Machine learning (ML) is the part of artificial intelligence where programs improve at a task by studying examples instead of following hand-written rules. You already use it in spam filters, film recommendations and next-word suggestions.
+\end{postbox}
+
+\vspace{16pt}
+
+\begin{postbox}{KEY IDEAS}
+\begin{itemize}
+  \item \textbf{Features:} measurable details of each example
+  \item \textbf{Label:} the answer we want the model to give
+  \item \textbf{Model:} a function with adjustable parameters
+  \item \textbf{Generalization:} doing well on unseen cases
+\end{itemize}
+\end{postbox}
+
+\vspace{16pt}
+
+\begin{postbox}{HOW A MACHINE LEARNS}
+\centering
+\vspace{4pt}
+\begin{tikzpicture}[node distance=5mm]
+  \node[flowstep] (a) {\textbf{1. Examples}\\features and labels};
+  \node[flowstep, right=of a] (b) {\textbf{2. Predict}\\the model guesses};
+  \node[flowstep, right=of b] (c) {\textbf{3. Measure}\\the loss shows the error};
+  \node[flowstep, right=of c] (d) {\textbf{4. Adjust}\\update the parameters};
+  \node[flowstep, right=of d, fill=accent!10, draw=accent] (e) {\textbf{5. Test}\\try it on new data};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \draw[arr] (c) -- (d);
+  \draw[arr] (d) -- (e);
+  \draw[arr, dashed, accentdark] (d.south) -- ++(0,-0.6) -| (b.south);
+  \node[below=1.2cm of c, font=\normalsize, text=accentdark] {repeat until the loss stops falling};
+\end{tikzpicture}
+\end{postbox}
+
+\vspace{16pt}
+
+\begin{postbox}{THREE MAIN FAMILIES OF ML}
+\begin{tabular}{@{}p{4.5cm}p{9cm}p{9.5cm}@{}}
+\toprule
+\textbf{Family} & \textbf{How it learns} & \textbf{Example task} \\
+\midrule
+\textbf{\textcolor{main}{Supervised}} & From examples with correct labels & Spam detection, price forecasting \\
+\textbf{\textcolor{main}{Unsupervised}} & From features alone, finding structure & Grouping similar customers \\
+\textbf{\textcolor{main}{Reinforcement}} & By trial and error with rewards & Game playing, robot control \\
+\bottomrule
+\end{tabular}
+\end{postbox}
+
+\vspace{16pt}
+
+\begin{postbox}{COMMON PITFALLS}
+\begin{itemize}
+  \item \textbf{Overfitting:} the model memorizes training data and fails on new data
+  \item \textbf{Data leakage:} information from the answer sneaks into training
+  \item \textbf{Biased data:} a model can only be as fair as the data it learns from
+\end{itemize}
+\end{postbox}
+
+\vspace{16pt}
+
+\begin{tcolorbox}[colback=accent!8, colframe=accent, boxrule=0.8pt, arc=0pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt, before skip=0pt, after skip=0pt]
+\textbf{\large\color{accentdark}CONCLUSION}\\[3pt]
+ML works by adjusting a model on examples and then checking it on cases it has not seen. Used with care and proper validation, it is a powerful tool; used carelessly, it gives results that do not hold up.
+\end{tcolorbox}
+
+\vspace{16pt}
+
+\begin{postbox}{SELECTED REFERENCES}
+\small
+[1] Mitchell, T.M. (1997). \textit{Machine Learning}. McGraw-Hill.\quad
+[2] Russell, S., Norvig, P. (2020). \textit{Artificial Intelligence: A Modern Approach}, 4th ed. Pearson.\quad
+[3] Goodfellow, I., Bengio, Y., Courville, A. (2016). \textit{Deep Learning}. MIT Press.\quad
+[4] Buolamwini, J., Gebru, T. (2018). Gender shades. \textit{PMLR}, 81, 77--91.
+\end{postbox}
+
+\end{document}

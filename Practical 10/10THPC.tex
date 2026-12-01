@@ -1,0 +1,65 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in, headheight=15pt}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Basics of Machine Learning}
+\rhead{Practical 10}
+\cfoot{\thepage}
+
+\title{Practical 10 - Assignment\\ \large Basics of Machine Learning}
+\author{Shriyans Geed\\ Symbiosis Institute of Technology, Nagpur}
+\date{}
+
+\begin{document}
+
+\maketitle
+ 
+\section*{Introduction}
+ 
+Today the term `artificial intelligence' is regularly used in public parlance and can be found in standard repositories such as the Oxford dictionary or the DUDEN (in Germany). The terms `artificial intelligence' and `machine learning' were only coined as recently as the fifties and sixties, primarily in the US. In this chapter, we seek to provide background knowledge on where the historical roots of these terms can be found, how machines are enabled to learn, and what pitfalls occur when applying artificial intelligence and machine learning. If you are more interested in applying ML in science education research, you can skip the following chapters to part II of this book.
+ 
+\section*{The Inception of Artificial Intelligence and Machine Learning}
+\noindent\textbf{Multi-disciplinary origins of AI and ML}\\
+ 
+Many disciplines have contributed valuable analytical tools and theoretical arguments that have enabled and justified the study of AI and ML. Early (natural) philosophy engaged with questions about the nature of algorithms and methods used to discover them. Moreover, the limits of computability and rule extraction from data were outlined. Another important contribution from mathematics came from the field of statistics, where quantifying possible outcomes of events and degrees of subjective belief helped address uncertain situations and intractable problems. Cognitive psychology contributed to the understanding of human actions, among others, by stressing the importance of information processing and transformation of internal (mental) representations. Computer engineering enabled the building of digital electronic computers as promising devices to mimic intelligent behaviors and reasoning, and computer engineers developed important hardware and software that enable large-scale implementation of AI. In linguistics, theories that could explain the creative and productive use of language were developed, and, with insights from pragmatics, it became increasingly appreciated that language and meaning are largely ambiguous, context-dependent, and grounded in usage. Above all, language serves as an important medium of knowledge representation and communication, however, much is left unsaid either in spoken and written communication. Systematically processing language, analyzing it, and even generating human-like language became a testbed for both human and computer (artificial) intelligence.
+ 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{mlp5.png}
+    \caption{This is a machine learning figure}
+    \label{fig:sample_image}
+\end{figure}
+
+\section*{ML as a Data-driven Discovery Procedure}
+ 
+When applying ML to a research problem, this is an important assumption to keep in mind. However, while empirical risk in this sense was long associated exclusively with inductive inference, similar concerns were outlined for deductive inference. Researchers noted that deductive inference is associated with risk, because ``His argument [Popper's argument against induction, i.e., that not all cases onto which should be generalized can be known; authors] can also be used to make deduction useless for it, too, is based on an incomplete set of known facts. Even if the identified fact resembles the members of the set, how can we be sure that every possible feature of either the unknown or the members of the set itself has been considered?'' (Rothchild, 2006, p. 3). Say, you extracted the features and rules on how to predict exam scores from theory and prior literature, this will not exempt you from the risk of missing important features and misclassifying students that might be particularly consequential in educational (high-stakes) settings. Ideally, both approaches should be utilized, and ML excels in the inductive extraction of patterns from data. As such, it features well to extend the methodological toolkit in any data-intensive scientific research.
+
+\section*{Core Paradigms of Machine Learning}
+To understand how machine learning is applied in practice, it is essential to distinguish between its three primary learning paradigms: supervised learning, unsupervised learning, and reinforcement learning. Each paradigm addresses different types of data availability and problem structures.
+
+\vspace{0.2cm}
+\noindent\textbf{Supervised Learning}\\
+Supervised learning is currently the most widely adopted approach in practical applications. In this paradigm, the algorithm is trained on a labeled dataset, meaning that each training example is paired with an output label. The goal is for the model to learn a mapping function from the input variables to the target output. Once trained, the model can predict the output for unseen, future data. Common tasks include classification (e.g., filtering spam emails or diagnosing diseases from medical images) and regression (e.g., predicting housing prices or stock market trends).
+
+\vspace{0.2cm}
+\noindent\textbf{Unsupervised Learning}\\
+Unlike supervised learning, unsupervised learning algorithms operate on unlabeled data. The system is not told the ``right answer''; instead, it must discover hidden patterns, structures, or relationships within the data on its own. Clustering is the most common unsupervised learning technique, used to group data points with similar characteristics. This is heavily utilized in customer segmentation, genetic sequence analysis, and anomaly detection. Dimensionality reduction is another crucial unsupervised technique, which simplifies datasets by reducing the number of variables while preserving the most important information.
+
+\vspace{0.2cm}
+\noindent\textbf{Reinforcement Learning}\\
+Reinforcement learning (RL) differs significantly from the previous two. It involves an agent interacting with an environment to achieve a specific goal. The agent performs actions and receives feedback in the form of rewards or penalties. Through trial and error, the agent learns a policy that maximizes the total cumulative reward over time. RL has achieved remarkable success in areas requiring complex decision-making, such as robotics, autonomous driving, and mastering board games like Go and Chess.
+
+\section*{Applications and Future Directions}
+The integration of ML into various industries has revolutionized how data is processed and utilized. In healthcare, machine learning algorithms assist in early detection of anomalies in radiology scans and help in personalizing treatment plans based on a patient's genetic profile. In finance, algorithmic trading relies on ML to process vast amounts of market data in real-time, identifying patterns that human analysts might miss. Furthermore, natural language processing (NLP) models, powered by deep learning, have transformed human-computer interaction, enabling sophisticated translation services, sentiment analysis, and conversational AI.
+
+Despite these advancements, the widespread adoption of ML is not without significant challenges. One of the primary concerns is data bias; if the training data is historically biased, the resulting model will inevitably inherit and amplify those biases, leading to unfair or unethical outcomes. Additionally, as models—particularly deep neural networks—become more complex, they often act as ``black boxes,'' meaning their decision-making processes lack the ability to interpret. This lack of transparency poses a major hurdle in critical domains like medicine and criminal justice, where understanding the rationale behind a decision is just as important as the accuracy of the decision itself. 
+
+Future research is heavily focused on developing Explainable AI (XAI) to bridge this gap, ensuring that machine learning systems are not only powerful but also transparent, accountable, and aligned with human values.
+
+\end{document}

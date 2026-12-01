@@ -1,0 +1,146 @@
+\documentclass{beamer}
+\usetheme{Warsaw}
+\usecolortheme{beetle}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\title{Basics of Machine Learning}
+\author{Shriyans Geed\inst{1} \and Aradhya Dandekar\inst{2,3} \and Chirag Borkar\inst{3}}
+\institute{
+\inst{1} Symbiosis International University, Pune, India \\
+\inst{2} Jawaharlal Nehru University, New Delhi, India \\
+\inst{3} Banaras Hindu University, Varanasi, India
+}
+\date{}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Abstract}
+\begin{itemize}
+\item Short, readable introduction to machine learning (ML).
+\item Describes how the field grew out of earlier work in philosophy, mathematics, psychology, engineering, and linguistics.
+\item Explains how a program can improve by studying examples.
+\item Compares the three main families: supervised, unsupervised, and reinforcement learning.
+\item Highlights practical problems: overfitting, data leakage, and biased samples.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Introduction}
+\begin{itemize}
+\item \textbf{Machine Learning:} A branch of AI that studies programs which get better at a task through experience instead of hand-written rules.
+\item \textbf{Everyday examples:} Spam filters, phone keyboard predictions, film recommendations, medical scan analysis.
+\item \textbf{Definition (Mitchell 1997):} A program learns if its measured performance on a task improves with experience.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Where AI and ML Came From: Timeline}
+\begin{itemize}
+\item \textbf{1943:} McCulloch and Pitts describe a simplified model of a nerve cell.
+\item \textbf{1950:} Alan Turing proposes the imitation game and learning machines.
+\item \textbf{1955:} ``Artificial Intelligence'' term coined at Dartmouth College.
+\item \textbf{1958-1959:} Frank Rosenblatt introduces the perceptron; Arthur Samuel builds a learning checkers player.
+\item \textbf{1986:} Revival with backpropagation for training multi-layer networks.
+\item \textbf{2012-Present:} Deep learning surge (ImageNet win, AlphaGo).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Contributing Disciplines}
+\begin{itemize}
+\item \textbf{Philosophy and Logic:} What is a procedure? How are rules justified by finite observations?
+\item \textbf{Mathematics:} Probability, statistics, and optimization.
+\item \textbf{Psychology and Neuroscience:} Inspiration for artificial neural networks.
+\item \textbf{Computer Engineering:} Cheap memory and fast processors.
+\item \textbf{Linguistics:} Complexities of human language, leading to advanced NLP.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example Figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{mlp5.png}
+\caption{This is a machine learning figure}
+\label{fig:sample_image}
+\end{figure}
+\end{frame}
+
+\begin{frame}{How a Machine Learns from Examples}
+\begin{itemize}
+\item \textbf{Data:} Starts with examples described by measurable properties (features) and an expected answer (label).
+\item \textbf{Model \& Loss:} A mathematical function with adjustable parameters. A loss function measures the error.
+\item \textbf{Training:} Adjusting parameters to reduce error, often using gradient descent.
+\item \textbf{Data Splits:}
+\begin{itemize}
+\item \textit{Training set:} to fit parameters.
+\item \textit{Validation set:} to tune settings.
+\item \textit{Test set:} to estimate real-world performance (generalization).
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Main Families of Methods}
+\begin{block}{Supervised Learning}
+Mapping features to labels (e.g., classification, regression). Methods: decision trees, random forests, neural networks.
+\end{block}
+\begin{block}{Unsupervised Learning}
+No labels; finding structure (e.g., clustering like $k$-means, dimensionality reduction like PCA).
+\end{block}
+\begin{block}{Reinforcement Learning}
+Agent interacts with an environment to maximize rewards. Balances exploration and exploitation.
+\end{block}
+\end{frame}
+
+\begin{frame}{ML as Knowledge Discovery}
+\begin{itemize}
+\item Traditional research: Theory $\rightarrow$ Hypothesis $\rightarrow$ Data.
+\item ML approach: Data $\rightarrow$ Unspecified Patterns.
+\item \textbf{Uncertainty:} Reasoning is inductive. A pattern found in one population may not carry over to another.
+\item \textbf{Synergy:} Theory guides variable selection, while ML reveals unanticipated relationships.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Common Pitfalls}
+\begin{itemize}
+\item \textbf{Overfitting:} Memorizing noise in training data; fails on new cases.
+\item \textbf{Data Leakage:} Future information slips into training (e.g., test data mixing with train data).
+\item \textbf{Biased Data:} Models reflect their input data, leading to disparities (e.g., gender classification errors).
+\item \textbf{Drift \& Opacity:} Deployed models face shifting data. Powerful models can be hard to interpret.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{itemize}
+\item ML is rooted in logic, statistics, psychology, engineering, and linguistics.
+\item Core idea: adjust a model to perform well on examples, then verify on unseen cases.
+\item Success depends heavily on the quality and representativeness of the data.
+\item When used with care and proper validation, ML is a powerful tool for finding patterns and predictions.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+\tiny
+\begin{thebibliography}{99}
+\bibitem{breiman2001} Breiman, L.: Statistical modeling: the two cultures. Statistical Science \textbf{16}(3), 199--231 (2001)
+\bibitem{buolamwini2018} Buolamwini, J., Gebru, T.: Gender shades: intersectional accuracy disparities... FAT* (2018)
+\bibitem{goodfellow2016} Goodfellow, I., Bengio, Y., Courville, A.: Deep Learning. MIT Press (2016)
+\bibitem{hastie2009} Hastie, T., Tibshirani, R., Friedman, J.: The Elements of Statistical Learning. Springer (2009)
+\bibitem{kaufman2012} Kaufman, S., et al.: Leakage in data mining: formulation, detection, and avoidance. TKDD (2012)
+\bibitem{krizhevsky2012} Krizhevsky, A., Sutskever, I., Hinton, G.E.: ImageNet classification with deep convolutional neural networks. NeurIPS (2012)
+\bibitem{lecun2015} LeCun, Y., Bengio, Y., Hinton, G.: Deep learning. Nature \textbf{521}, 436--444 (2015)
+\bibitem{mccarthy1955} McCarthy, J., et al.: A proposal for the Dartmouth summer research project on artificial intelligence (1955)
+\bibitem{mcculloch1943} McCulloch, W.S., Pitts, W.: A logical calculus of the ideas immanent in nervous activity. Bull. Math. Biophys. (1943)
+\bibitem{mitchell1997} Mitchell, T.M.: Machine Learning. McGraw-Hill (1997)
+\bibitem{popper1959} Popper, K.: The Logic of Scientific Discovery. Hutchinson (1959)
+\bibitem{rosenblatt1958} Rosenblatt, F.: The perceptron... Psychological Review (1958)
+\bibitem{rumelhart1986} Rumelhart, D.E., et al.: Learning representations by back-propagating errors. Nature (1986)
+\bibitem{russell2020} Russell, S., Norvig, P.: Artificial Intelligence: A Modern Approach. Pearson (2020)
+\bibitem{samuel1959} Samuel, A.L.: Some studies in machine learning using the game of checkers. IBM J. Res. Dev. (1959)
+\bibitem{silver2016} Silver, D., et al.: Mastering the game of Go... Nature (2016)
+\bibitem{sutton2018} Sutton, R.S., Barto, A.G.: Reinforcement Learning: An Introduction. MIT Press (2018)
+\bibitem{turing1950} Turing, A.M.: Computing machinery and intelligence. Mind (1950)
+\end{thebibliography}
+\end{frame}
+
+\end{document}
